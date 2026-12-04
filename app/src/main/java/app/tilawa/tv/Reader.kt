@@ -118,7 +118,8 @@ fun Reader(
     }
     LaunchedEffect(surah) {
         onSurah(surah)
-        ayahs = emptyList(); index = 0; position = 0; page = null; error = null
+        // The page image stays: the next surah may start on it, and it is only replaced when a verse needs another.
+        ayahs = emptyList(); index = 0; position = 0; error = null
         active = false; finished = false; intro = false
         player.setMediaItem(MediaItem.fromUri(style.server + "%03d.mp3".format(java.util.Locale.US, surah)))
         player.prepare()
@@ -294,7 +295,7 @@ fun Reader(
 
 @Composable
 private fun TwoLines(page: PageImage, ayah: Ayah, timed: Boolean, position: Long, modifier: Modifier, width: Float, basmala: Boolean, istiadha: ImageBitmap?) {
-    val parts = remember(page.number, ayah.number) { segments(page, ayah.polygon) }
+    val parts = remember(page.number, ayah) { segments(page, ayah.polygon) }
     if (parts.isEmpty()) return
     // MP3Quran times whole verses, so the line within a long verse is estimated from text width.
     val total = parts.sumOf { (it.right - it.left).toDouble() }

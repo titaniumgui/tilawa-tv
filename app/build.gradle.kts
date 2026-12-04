@@ -8,7 +8,7 @@ plugins {
 android {
     namespace = "app.tilawa.tv"
     compileSdk = 36
-    defaultConfig { applicationId = "app.tilawa.tv"; minSdk = 24; targetSdk = 36; versionCode = 14; versionName = "0.14" }
+    defaultConfig { applicationId = "app.tilawa.tv"; minSdk = 24; targetSdk = 36; versionCode = 15; versionName = "0.15" }
     buildTypes {
         release {
             isMinifyEnabled = true; isShrinkResources = true
