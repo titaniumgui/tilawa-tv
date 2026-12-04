@@ -1,6 +1,6 @@
 # Tilawa TV
 
-[العربية](README.ar.md)
+[العربية](#arabic)
 
 A Quran listening and reading app for Android TV, made to be used with a TV remote. Developed by Hassan Khallaf.
 
@@ -18,8 +18,6 @@ Licensed under the **GNU General Public License v3.0 or later**. Some content ha
 - **Settings**: backgrounds (including pure black), language, about and licences.
 - **English and Arabic** interface, with right-to-left layout and Arabic-Indic digits in Arabic.
 - Playback stops advancing and pauses when you leave the app.
-
-There are no translations, Tafsir or Adhkar.
 
 ## Remote control (reading screen)
 
@@ -64,16 +62,88 @@ The release build is signed with the **debug key**. Use your own key before dist
 
 If the file `app/src/main/assets/curated` exists, only reciters with a portrait in `assets/photos` are listed. Delete it to list every MP3Quran reciter. Portraits are named `<moshafId>.webp` or `r<reciterId>.webp`.
 
-## How الاستعاذة was detected
-
-`tools/scan_istiadha.py` transcribed the opening of 5,179 recordings (49 recitations) with the speech recognition model *faster-whisper small*. It was detected in 463 recordings, one of them added by hand. The result is `assets/istiadha.json`.
-
-**These results are automatic and have not all been checked by ear.** Some may be wrong or missing. If you find a mistake, please open an issue with the reciter, recitation and surah.
-
-Recitations without verse timing use another reading's page positions, so how long the opening stays on screen is only an estimate.
-
 ## Licence
 
 Copyright (C) 2026 Hassan Khallaf
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed WITHOUT ANY WARRANTY. See [LICENSE](LICENSE).
+
+---
+
+<a id="arabic"></a>
+
+<div dir="rtl">
+
+# تلاوة TV
+
+تطبيق للاستماع إلى القرآن الكريم وقراءته على Android TV، صُمِّم للاستخدام بجهاز التحكم عن بُعد. المطوّر: Hassan Khallaf.
+
+مرخَّص بموجب **رخصة جنو العمومية GPL الإصدار 3.0 أو ما بعده**. لبعض المحتويات شروطها الخاصة: انظر [CREDITS.md](CREDITS.md#arabic).
+
+## المزايا
+
+- **تلاوات** من [MP3Quran](https://mp3quran.net) مع بطاقة بصورة لكل قارئ، وبحث عن السورة بالاسم أو الرقم.
+- **شاشة قراءة من سطرين** تعرض صفحات المصحف. عند توفر توقيت الآيات من MP3Quran تُظلَّل الآية الحالية، ويُقدَّر السطر داخل الآية الطويلة من عرض النص.
+- **افتتاح السورة**: يظهر سطر البسملة كما هو مطبوع في المصحف، ولا تظهر الاستعاذة إلا في التسجيلات التي رُصدت فيها.
+- **ركن الأطفال** (جزء عمّ) بثلاثة أوضاع:
+  - *استماع*: تشغيل السورة.
+  - *قراءة*: آية بآية، واضغط OK لسماعها.
+  - *حفظ*: تكرار كل آية ١ أو ٣ أو ٥ أو ١٠ مرات، مع خيار التوقف للترديد.
+- **الإعدادات**: الخلفيات (ومنها الأسود الخالص)، واللغة، وحول التطبيق، والتراخيص.
+- **واجهة عربية وإنجليزية**، مع تخطيط من اليمين إلى اليسار وأرقام عربية مشرقية في العربية.
+- يتوقف التشغيل مؤقتًا عند الخروج من التطبيق.
+
+## أزرار التحكم (شاشة القراءة)
+
+| الزر | الوظيفة |
+|---|---|
+| OK / تشغيل-إيقاف | تشغيل أو إيقاف مؤقت |
+| يمين / تقديم | الآية التالية |
+| يسار / ترجيع | الآية السابقة |
+| أعلى / القائمة | فتح الشريط العلوي |
+| السابق / التالي (أزرار الوسائط) | السورة السابقة أو التالية |
+| رجوع | إغلاق الشريط أو الخروج من الشاشة |
+
+## المتطلبات
+
+- Android 7.0 ‏(API 24) أو أحدث. جُرِّب على تلفاز واحد بنظام Android 14 بدقة 1920x1080.
+- اتصال بالإنترنت. تُنزَّل التلاوات والصفحات والتوقيت من MP3Quran، وتُحفظ الصفحات والتوقيت مؤقتًا.
+
+## البناء
+
+تحتاج إلى JDK 17 أو أحدث وإلى Android SDK ‏(API 36). حدِّد `sdk.dir` في `local.properties` أو اضبط المتغير `ANDROID_HOME`.
+
+<div dir="ltr">
+
+```sh
+./gradlew assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+</div>
+
+نسخة الإصدار موقَّعة بـ**مفتاح التطوير**. استخدم مفتاحك الخاص قبل توزيع ملف APK.
+
+## بنية المشروع
+
+| المسار | المحتوى |
+|---|---|
+| `app/src/main/java/app/tilawa/tv/MainActivity.kt` | التنقل والرئيسية والقراء والإعدادات |
+| `.../Reader.kt` | شاشة القراءة والتشغيل |
+| `.../Corner.kt` | ركن الأطفال |
+| `.../Data.kt` | الاتصال بـ MP3Quran والتخزين المؤقت ورسم الصفحات |
+| `.../Strings.kt` | النصوص العربية والإنجليزية |
+| `app/src/main/assets/` | الصور والخلفيات والحقوق وبيانات الاستعاذة وصورتها |
+| `backgrounds.py` | يرسم الخلفيات من ١ إلى ٤ |
+| `photos.py` | يصغّر صور القراء الأصلية (مجلدات الأصل غير موجودة في هذا المستودع) |
+| `tools/` | السكربتات التي أنتجت بيانات الاستعاذة وصورتها |
+
+إذا وُجد الملف `app/src/main/assets/curated` فلا يُعرض إلا القراء الذين لهم صورة في `assets/photos`. احذفه لعرض جميع قراء MP3Quran. تُسمّى الصور `<moshafId>.webp` أو `r<reciterId>.webp`.
+
+## الرخصة
+
+Copyright (C) 2026 Hassan Khallaf
+
+هذا البرنامج حر: يمكنك إعادة توزيعه و/أو تعديله وفق شروط رخصة جنو العمومية كما نشرتها مؤسسة البرمجيات الحرة، الإصدار الثالث من الرخصة أو (باختيارك) أي إصدار لاحق. ويُوزَّع دون أي ضمان. النص القانوني المعتمد هو النص الإنجليزي في [LICENSE](LICENSE).
+
+</div>
