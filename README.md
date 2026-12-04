@@ -6,6 +6,14 @@ A Quran listening and reading app for Android TV, made to be used with a TV remo
 
 Licensed under the **GNU General Public License v3.0 or later**. Some content has its own terms: see [CREDITS.md](CREDITS.md).
 
+## Screenshots
+
+| | |
+|:---:|:---:|
+| ![Home](docs/screenshots/en/home.jpg)<br>Home | ![Reciters](docs/screenshots/en/reciters.jpg)<br>Reciters |
+| ![Reciter and surahs](docs/screenshots/en/reciter.jpg)<br>Reciter and surahs | ![Reading screen](docs/screenshots/en/reading.jpg)<br>Reading screen |
+| ![Children's Corner](docs/screenshots/en/children.jpg)<br>Children's Corner | ![Settings](docs/screenshots/en/settings.jpg)<br>Settings |
+
 ## Features
 
 - **Recitations** from [MP3Quran](https://mp3quran.net), with a portrait card for each reciter. Surah search by name or number.
@@ -79,6 +87,14 @@ This program is free software: you can redistribute it and/or modify it under th
 تطبيق للاستماع إلى القرآن الكريم وقراءته على Android TV، صُمِّم للاستخدام بجهاز التحكم عن بُعد. المطوّر: Hassan Khallaf.
 
 مرخَّص بموجب **رخصة جنو العمومية GPL الإصدار 3.0 أو ما بعده**. لبعض المحتويات شروطها الخاصة: انظر [CREDITS.md](CREDITS.md#arabic).
+
+## لقطات من التطبيق
+
+| | |
+|:---:|:---:|
+| ![الرئيسية](docs/screenshots/ar/home.jpg)<br>الرئيسية | ![القراء](docs/screenshots/ar/reciters.jpg)<br>القراء |
+| ![القارئ والسور](docs/screenshots/ar/reciter.jpg)<br>القارئ والسور | ![شاشة القراءة](docs/screenshots/ar/reading.jpg)<br>شاشة القراءة |
+| ![ركن الأطفال](docs/screenshots/ar/children.jpg)<br>ركن الأطفال | ![الإعدادات](docs/screenshots/ar/settings.jpg)<br>الإعدادات |
 
 ## المزايا
 
