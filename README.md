@@ -44,7 +44,7 @@ You need JDK 17 or later and the Android SDK (API 36). Set `sdk.dir` in `local.p
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is signed with the **debug key**. Use your own key before distributing an APK.
+If `keystore.properties` exists, the release build is signed with your key; otherwise with the **debug key**. `tools/make_release_key.ps1` creates both the key and that file.
 
 ## Project layout
 
@@ -122,7 +122,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 </div>
 
-نسخة الإصدار موقَّعة بـ**مفتاح التطوير**. استخدم مفتاحك الخاص قبل توزيع ملف APK.
+إذا وُجد الملف `keystore.properties` تُوقَّع نسخة الإصدار بمفتاحك، وإلا فبـ**مفتاح التطوير**. وينشئ `tools/make_release_key.ps1` المفتاح وهذا الملف.
 
 ## بنية المشروع
 
