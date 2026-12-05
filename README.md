@@ -6,6 +6,10 @@ A Quran listening and reading app for Android TV, made to be used with a TV remo
 
 Licensed under the **GNU General Public License v3.0 or later**. Some content has its own terms: see [CREDITS.md](CREDITS.md).
 
+## Install on your TV
+
+In the **Downloader** app by AFTVnews, enter the code **`9130517`**. It opens the [latest release](https://github.com/titaniumgui/tilawa-tv/releases/latest); choose the `.apk` file there. Your TV may ask you to allow Downloader to install apps.
+
 ## Screenshots
 
 | | |
@@ -87,6 +91,10 @@ This program is free software: you can redistribute it and/or modify it under th
 تطبيق للاستماع إلى القرآن الكريم وقراءته على Android TV، صُمِّم للاستخدام بجهاز التحكم عن بُعد. المطوّر: Hassan Khallaf.
 
 مرخَّص بموجب **رخصة جنو العمومية GPL الإصدار 3.0 أو ما بعده**. لبعض المحتويات شروطها الخاصة: انظر [CREDITS.md](CREDITS.md#arabic).
+
+## التثبيت على التلفاز
+
+في تطبيق **Downloader** من AFTVnews أدخل الرمز **`9130517`**. يفتح الرمز [أحدث إصدار](https://github.com/titaniumgui/tilawa-tv/releases/latest)، فاختر منه ملف `.apk`. قد يطلب منك التلفاز السماح لتطبيق Downloader بتثبيت التطبيقات.
 
 ## لقطات من التطبيق
 
